@@ -44,7 +44,7 @@ ignores:
   - "**/specs/**"
 metadata:
   tags: [capability:secrets]
-  category: secrets
+  category: environment-config
   references:
     - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#8-data-protection-privacy
     - https://developer.atlassian.com/platform/forge/manifest-reference/environment/
@@ -52,5 +52,5 @@ metadata:
   precision: low
   impact: medium
   scope-profile: [package-json, tests]
-  precision-rationale: "Tests identify direct install including upgrades and accept generated execution and unrelated/helper contexts. Supported direct CLI or an equivalent maintained configuration resolver can be legitimate. Actual shell behavior, consent policy, secret handling and targets are unresolved assessment gaps. Evidence: rule-tests/ecosol/secrets/use-fence-rider-for-forge-install.test.yml (valid/invalid) and rule-tests/__snapshots__/use-fence-rider-for-forge-install-snapshot.yml."
+  precision-rationale: "Tests identify direct install including upgrades and accept generated execution and unrelated/helper contexts. Supported direct CLI or an equivalent maintained configuration resolver can be legitimate. Actual shell behavior, consent policy, secret handling and targets are unresolved assessment gaps. Evidence: rule-tests/ecosol/environment-config/use-fence-rider-for-forge-install.test.yml (valid/invalid) and rule-tests/__snapshots__/use-fence-rider-for-forge-install-snapshot.yml."
   impact-rationale: Forge's environment reference and Fence Rider document process configuration for installation. Genuine configuration drift can fail installation or require bounded target/environment correction. Wrapper choice alone proves no unauthorized install, consent failure or credential exposure; the wrapper is neither authorization nor credential isolation.

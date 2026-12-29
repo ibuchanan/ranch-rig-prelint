@@ -252,7 +252,7 @@ unredacted output can inflate log volume or leak sensitive data. _(ecosol)_
 Naming conventions for Forge CLI wrapper scripts — a `forge:<verb>` namespace
 so scripts are discoverable regardless of whether they call Forge directly or
 through a tool such as Fence Rider. Secret/configuration handling belongs in
-`secrets`, not in the script-naming category. _(ecosol)_
+`environment-config`, not in the script-naming category. _(ecosol)_
 
 ### frontend-ui
 
@@ -332,7 +332,7 @@ _(strict)_
 Enforces the frontend/backend module boundary in both directions, so bundling
 and Forge runtime assumptions aren't violated by a stray import. _(strict)_
 
-### secrets
+### environment-config
 
 Secret and configuration declaration, resolution, scoping, and delivery,
 including SecretSpec and Fence Rider integration conventions. This category
@@ -365,14 +365,14 @@ in Forge's process arguments. Checks inspect literal command text, not arbitrary
 shell semantics or external helpers. SecretSpec profile/scope inheritance and
 cross-file manifest consistency remain SecretSpec and Fence Rider checks.
 
-Rules live under `rules/ecosol/secrets/`, with matching tests under
-`rule-tests/ecosol/secrets/`. The rationale follows
+Rules live under `rules/ecosol/environment-config/`, with matching tests under
+`rule-tests/ecosol/environment-config/`. The rationale follows
 [OWASP's guidance to minimize sensitive data in agent context](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#8-data-protection-privacy):
 a command can need credentials without a coding agent needing to inspect their values.
 
 Script names remain in `forge-scripts`. Credential exposure and unsafe behavior,
 such as hardcoded tokens, sensitive logging, and insecure transport, belong in
-`security` rather than `secrets`.
+`security` rather than `environment-config`.
 
 ### security
 

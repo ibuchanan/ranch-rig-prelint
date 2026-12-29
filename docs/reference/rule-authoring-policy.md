@@ -72,6 +72,7 @@ The category vocabulary is:
 - `architecture`
 - `cost`
 - `devtools`
+- `environment-config`
 - `forge-ahead`
 - `forge-scripts`
 - `frontend-ui`
@@ -82,7 +83,6 @@ The category vocabulary is:
 - `package-scripts`
 - `performance`
 - `runtime-boundaries`
-- `secrets`
 - `security`
 - `triggers`
 - `typescript`
@@ -745,8 +745,8 @@ are outside this metadata-only commit.
 
 As of 2026-10-23, all 57 definitions in this batch satisfy the metadata contract:
 Ecosol devtools (5), Forge Ahead (4), Forge scripts (6), Git hooks (7), package
-JSON (2), package scripts (15), secrets (8), TypeScript (9), and Atlassian package
-JSON (1). Their 491 frozen diagnostics and 57 allowance rows are retired. The
+JSON (2), package scripts (15), environment config (8), TypeScript (9), and
+Atlassian package JSON (1). Their 491 frozen diagnostics and 57 allowance rows are retired. The
 allowance file was empty at this stage; ticket 10 removes it and its compatibility machinery.
 The migration-stage orchestration regression required zero findings and zero
 allowance rows for both tiers; ticket 10 replaces it with default whole-repository

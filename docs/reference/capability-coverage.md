@@ -211,7 +211,7 @@ Static tests apply the two pinned task literals to a temporary copy of the older
 generated fixture and mutate config, exclusion, alias and task names. The stored
 generated fixture is unchanged; the legacy zero-findings fixture gains only the
 specs exclusion. No package task, Forge lint, secret resolution or deployment is
-executed, and the separate Fence Rider policy from the secrets slice is unchanged.
+executed, and the separate Fence Rider policy in `environment-config` is unchanged.
 
 ## Biome: maintained tasks and owner-managed configuration
 

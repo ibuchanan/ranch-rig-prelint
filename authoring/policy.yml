@@ -5,6 +5,7 @@ categories:
   - architecture
   - cost
   - devtools
+  - environment-config
   - forge-ahead
   - forge-scripts
   - frontend-ui
@@ -15,7 +16,6 @@ categories:
   - package-scripts
   - performance
   - runtime-boundaries
-  - secrets
   - security
   - triggers
   - typescript

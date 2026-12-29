@@ -60,7 +60,7 @@ All 206 definitions were migrated in 27 category-sized red/green slices:
 | Tier        | Categories                                                                                                         | Definitions |
 | ----------- | ------------------------------------------------------------------------------------------------------------------ | ----------- |
 | Atlassian   | package-json                                                                                                       | 1           |
-| Ecosol      | devtools, forge-ahead, forge-scripts, git-hooks, package-json, package-scripts, secrets, typescript                | 56          |
+| Ecosol      | devtools, environment-config, forge-ahead, forge-scripts, git-hooks, package-json, package-scripts, typescript     | 56          |
 | Recommended | architecture, cost, devtools, frontend-ui, manifest, package-json, package-scripts, security, triggers, typescript | 54          |
 | Strict      | api-usage, frontend-ui, imports, package-json, performance, runtime-boundaries, security, triggers                 | 95          |
 

@@ -44,7 +44,7 @@ ignores:
   - "**/specs/**"
 metadata:
   tags: [capability:secrets]
-  category: secrets
+  category: environment-config
   references:
     - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#8-data-protection-privacy
     - https://developer.atlassian.com/platform/forge/manifest-reference/environment/
@@ -52,5 +52,5 @@ metadata:
   precision: low
   impact: medium
   scope-profile: [package-json, tests]
-  precision-rationale: "Tests distinguish direct uninstall text from generated execution, aliases and non-script contexts. A direct or maintained alternative workflow can safely supply targets and inputs. Shell semantics, secret handling and authorization for removal remain assessment gaps, not established by command spelling. Evidence: rule-tests/ecosol/secrets/use-fence-rider-for-forge-uninstall.test.yml (valid/invalid) and rule-tests/__snapshots__/use-fence-rider-for-forge-uninstall-snapshot.yml."
+  precision-rationale: "Tests distinguish direct uninstall text from generated execution, aliases and non-script contexts. A direct or maintained alternative workflow can safely supply targets and inputs. Shell semantics, secret handling and authorization for removal remain assessment gaps, not established by command spelling. Evidence: rule-tests/ecosol/environment-config/use-fence-rider-for-forge-uninstall.test.yml (valid/invalid) and rule-tests/__snapshots__/use-fence-rider-for-forge-uninstall-snapshot.yml."
   impact-rationale: The references describe process inputs and the team's value-free workflow. Genuine configuration drift can fail or misdirect intended removal and require bounded operational rework. The match does not establish unauthorized removal or sensitive-data loss; using a wrapper cannot authorize remote deletion.

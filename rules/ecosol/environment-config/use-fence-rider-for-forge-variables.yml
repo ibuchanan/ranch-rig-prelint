@@ -47,12 +47,12 @@ ignores:
   - "**/specs/**"
 metadata:
   tags: [capability:secrets]
-  category: secrets
+  category: environment-config
   references:
     - https://developer.atlassian.com/platform/forge/cli-reference/variables-set/
     - https://github.com/ibuchanan/ranch-rig-fence-rider/blob/main/docs/how-to/runtime.md
   precision: low
   impact: medium
   scope-profile: [package-json, tests]
-  precision-rationale: "Tests flag direct uploads even with --encrypt and legacy node/bun helpers, accepting Fence Rider and unrelated/custom helpers. Thus a safe encrypted upload can match. Effective allowlists, uploaded values, target identity, encryption and arbitrary shell semantics remain assessment gaps; this is a workflow migration signal, not an exposure detector. Evidence: rule-tests/ecosol/secrets/use-fence-rider-for-forge-variables.test.yml (valid/invalid) and rule-tests/__snapshots__/use-fence-rider-for-forge-variables-snapshot.yml."
+  precision-rationale: "Tests flag direct uploads even with --encrypt and legacy node/bun helpers, accepting Fence Rider and unrelated/custom helpers. Thus a safe encrypted upload can match. Effective allowlists, uploaded values, target identity, encryption and arbitrary shell semantics remain assessment gaps; this is a workflow migration signal, not an exposure detector. Evidence: rule-tests/ecosol/environment-config/use-fence-rider-for-forge-variables.test.yml (valid/invalid) and rule-tests/__snapshots__/use-fence-rider-for-forge-variables-snapshot.yml."
   impact-rationale: Forge and Fence Rider document runtime upload, encryption and separate deployment activation. Genuine drift from the runtime allowlist/target workflow can omit or misconfigure values and cause bounded integration failure. Wrapper choice alone proves neither plaintext upload nor credential disclosure; uploads remain nontransactional and values reach Forge process arguments.
