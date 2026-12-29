@@ -33,8 +33,8 @@
     "todo": "grep -rn 'TODO' --exclude='package.json' . --color=auto || echo 'No TODOs found!'"
   },
   "devDependencies": {
-    "@ast-grep/cli": "^0.51.3",
-    "lefthook": "^2.3.1",
-    "prettier": "^3.10.2"
+    "@ast-grep/cli": "^0.51.4",
+    "lefthook": "^2.3",
+    "prettier": "^3.10"
   }
 }
