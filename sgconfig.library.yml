@@ -1,0 +1,7 @@
+# forge-lint: library tier
+# Independent selection for packages consumed by Forge apps.
+ruleDirs:
+  - rules/recommended/package-scripts
+  - rules/strict/imports
+  - rules/strict/package-json
+  - rules/strict/security

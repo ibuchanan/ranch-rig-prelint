@@ -67,7 +67,7 @@ ignores:
   - "**/coverage/**"
   - "**/specs/**"
 metadata:
-  category: imports
+  category: frontend-ui
   references:
     - https://developer.atlassian.com/platform/forge/ui-kit/components/
     - https://developer.atlassian.com/platform/forge/ui-kit/jira-components/custom-field-edit/
@@ -82,7 +82,7 @@ metadata:
     styles, entry-point mismatches, mixed imports, and unrelated packages.
     Other entry points, default and namespace imports, and re-exports are
     outside this named-import check. Evidence:
-    rule-tests/strict/imports/prefer-documented-forge-react-exports-tsx.test.yml
+    rule-tests/strict/frontend-ui/prefer-documented-forge-react-exports-tsx.test.yml
     and rule-tests/__snapshots__/prefer-documented-forge-react-exports-tsx-snapshot.yml.
   impact: medium
   impact-rationale: >-

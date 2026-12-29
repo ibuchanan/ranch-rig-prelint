@@ -141,7 +141,7 @@ explicit edit recipe, approved gate changes and exit-status regressions.
 Disabled definitions stay disabled. Native-scope decisions are recorded by ticket 08.
 
 `scripts/check-package.sh` uses `bun pm pack --ignore-scripts`, compares the
-complete tar membership against discovered rule files, four tier configs,
+complete tar membership against discovered rule files, five tier configs,
 package.json, LICENSE and README.md, then loads each extracted config against an
 empty input directory with ast-grep. Configs permit only consumer rule directories
 and optional language globs, never repository-only test/utility directories.

@@ -69,6 +69,7 @@ plus the tier configs:
 - `sgconfig.strict.yml`
 - `sgconfig.atlassian.yml`
 - `sgconfig.ecosol.yml`
+- `sgconfig.library.yml`
 
 There is no package build step;
 the installed files are the configs that `ast-grep` reads directly.
@@ -125,18 +126,38 @@ scans, the reviewed matrix, and the ticket 09 gate changes.
 
 ## Tiers
 
-Rules are organized into composing tiers.
-Each tier includes all rules from tiers below it.
+The four app tiers compose: each includes all rules from the app tiers above it
+in the table. The `library` tier is a separate choice, not an upgrade from an app tier.
 Some frontend checks have a `-tsx` companion rule file.
 The OWASP-derived security families also have `-js` companions for JavaScript/JSX;
 their base rules cover TypeScript and their `-tsx` companions cover TSX.
 
-| Tier          | Audience                                 | Config                     |
-| ------------- | ---------------------------------------- | -------------------------- |
-| `recommended` | Any Forge developer                      | `sgconfig.recommended.yml` |
-| `strict`      | Production-quality Forge apps            | `sgconfig.strict.yml`      |
-| `atlassian`   | Atlassian's standards for Forge apps     | `sgconfig.atlassian.yml`   |
-| `ecosol`      | Atlassian sample/demo apps (ecosol team) | `sgconfig.ecosol.yml`      |
+| Tier          | Audience                                             | Config                     |
+| ------------- | ---------------------------------------------------- | -------------------------- |
+| `recommended` | Any Forge developer                                  | `sgconfig.recommended.yml` |
+| `strict`      | Production-quality Forge apps                        | `sgconfig.strict.yml`      |
+| `atlassian`   | Atlassian's standards for Forge apps                 | `sgconfig.atlassian.yml`   |
+| `ecosol`      | Atlassian sample/demo apps (ecosol team)             | `sgconfig.ecosol.yml`      |
+| `library`     | Packages consumed by Forge apps (separate selection) | `sgconfig.library.yml`     |
+
+### Using the library tier
+
+Pin this package as a Git dev dependency at a ref that ships the library config,
+then add this script to your library's lint gate:
+
+```json
+{
+  "scripts": {
+    "lint:check:prelint": "ast-grep scan --config node_modules/tool-forge-prelint-ast-grep/sgconfig.library.yml --globs '!node_modules/**'"
+  }
+}
+```
+
+This selects strict security checks, deprecated Forge import checks, the HTTP
+client rule, and package-script checks. It does not impose app-only package
+metadata, size-limit budgets, or folder-based runtime boundaries. A `prepare`
+script that builds the library still gets a lifecycle warning for review;
+`lefthook install` alone stays exempt.
 
 ## How this fits with forge lint
 

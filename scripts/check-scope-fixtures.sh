@@ -28,7 +28,8 @@ report_timing() {
   phase_started=$SECONDS
 }
 # Keep routing evidence under .scratch for maintainer inspection.
-for config in recommended strict atlassian ecosol; do
+configs=(recommended strict atlassian ecosol library)
+for config in "${configs[@]}"; do
   yq -r '.ruleDirs[]' "sgconfig.$config.yml" >"$work/$config.dirs"
   : >"$work/$config.ids"
   : >"$work/$config.apps"
@@ -184,11 +185,17 @@ while IFS=$'\t' read -r rule scope tests; do
   done
   sort -u "$work/expected" -o "$work/expected"
   directory=${rule%/*}
-  for config in recommended strict atlassian ecosol; do
+  for config in "${configs[@]}"; do
     active=false
-    case $tier:$config in
-    recommended:* | strict:strict | strict:atlassian | strict:ecosol | atlassian:atlassian | atlassian:ecosol | ecosol:ecosol) active=true ;;
-    esac
+    if [[ $config == library ]]; then
+      case $directory in
+      rules/recommended/package-scripts | rules/strict/imports | rules/strict/package-json | rules/strict/security) active=true ;;
+      esac
+    else
+      case $tier:$config in
+      recommended:* | strict:strict | strict:atlassian | strict:ecosol | atlassian:atlassian | atlassian:ecosol | ecosol:ecosol) active=true ;;
+      esac
+    fi
     configured=false
     grep -Fqx "$directory" "$work/$config.dirs" && configured=true
     if [[ $active != "$configured" ]]; then
@@ -207,7 +214,7 @@ while IFS=$'\t' read -r rule scope tests; do
 done <rule-tests/fixtures/scope-routing.tsv
 report_timing fixture-generation
 
-for tier in recommended strict atlassian ecosol; do
+for tier in "${configs[@]}"; do
   [[ -s $work/$tier.ids ]] || continue
   ids=$(paste -sd '|' "$work/$tier.ids")
   apps=()
@@ -246,4 +253,4 @@ diff -u "$work/definitions" "$work/cases" || {
   printf 'No scope cases selected\n' >&2
   exit 1
 }
-printf 'Scope routing passed: %s definitions across four shipped tiers.\n' "$count"
+printf 'Scope routing passed: %s definitions across %s shipped tiers.\n' "$count" "${#configs[@]}"

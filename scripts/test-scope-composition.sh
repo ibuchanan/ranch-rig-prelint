@@ -62,7 +62,7 @@ for selection in frontend frontend-tests backend both artifact-union manifest-un
   else
     [[ $diagnostics != *'positive-scope:'* && $diagnostics != *'REVIEW:'* ]]
   fi
-  for tier in recommended strict atlassian ecosol; do
+  for tier in recommended strict atlassian ecosol library; do
     status=0
     ast-grep scan --config "sgconfig.$tier.yml" --rule "$work/example.yml" --no-ignore hidden --no-ignore vcs --json=compact "$work/app" >"$work/scan.json" || status=$?
     [[ $status -le 1 ]]

@@ -5,13 +5,14 @@ cd "$(dirname "$0")/.."
 source scripts/rule-metadata-env.sh
 mkdir -p .scratch
 work=$(mktemp -d "$PWD/.scratch/tmp_rovo_package.XXXXXX")
+tiers=(recommended strict atlassian ecosol library)
 # Retain the archive and file lists for contributor inspection.
 bun pm pack --ignore-scripts --quiet --filename "$work/package.tgz" >"$work/pack.log"
 tar -tzf "$work/package.tgz" | sort >"$work/actual"
 {
   printf 'package/%s\n' package.json LICENSE README.md
   printf 'package/%s\n' rules/*/*/*.yml
-  for tier in recommended strict atlassian ecosol; do
+  for tier in "${tiers[@]}"; do
     printf 'package/sgconfig.%s.yml\n' "$tier"
   done
 } | sort >"$work/expected"
@@ -21,7 +22,7 @@ diff -u "$work/expected" "$work/actual" || {
 }
 tar -xzf "$work/package.tgz" -C "$work"
 mkdir "$work/empty"
-for tier in recommended strict atlassian ecosol; do
+for tier in "${tiers[@]}"; do
   config="$work/package/sgconfig.$tier.yml"
   # No repo-only utility/test directories or paths outside the consumer rule tree.
   yq -o=json '.' "$config" | jq -e '

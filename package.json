@@ -14,7 +14,8 @@
     "sgconfig.recommended.yml",
     "sgconfig.strict.yml",
     "sgconfig.atlassian.yml",
-    "sgconfig.ecosol.yml"
+    "sgconfig.ecosol.yml",
+    "sgconfig.library.yml"
   ],
   "scripts": {
     "changelog": "touch CHANGELOG.md && git cliff --offline --unreleased --prepend CHANGELOG.md",

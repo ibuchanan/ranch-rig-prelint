@@ -1,0 +1,24 @@
+{
+  "name": "@fixture/forge-library",
+  "type": "module",
+  "main": "./dist/backend/index.js",
+  "types": "./dist/backend/index.d.ts",
+  "exports": {
+    ".": "./dist/backend/index.js",
+    "./frontend": "./dist/frontend/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "lefthook install"
+  },
+  "peerDependencies": {
+    "@forge/bridge": "*",
+    "@forge/kvs": "*"
+  },
+  "devDependencies": {
+    "lefthook": "^2.3",
+    "@size-limit/file": "^12.1"
+  }
+}

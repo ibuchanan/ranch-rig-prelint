@@ -22,6 +22,33 @@ fi
 echo "$FIXTURE_DIR produced zero ecosol findings, as expected."
 report_phase repo-init
 
+# Compare rule IDs, not wording or scanner output order.
+for variant in clean violations; do
+  fixture="rule-tests/fixtures/library/$variant"
+  status=0
+  findings=$(ast-grep scan --config sgconfig.library.yml --globs '!node_modules/**' \
+    --json=compact "$fixture") || status=$?
+  if [ "$status" -gt 1 ]; then
+    printf 'Library scanner failed for %s (status %s)\n' "$fixture" "$status" >&2
+    exit 1
+  fi
+  ids=$(printf '%s\n' "$findings" | jq -r 'if type == "array" then map(.ruleId) | unique[] else error("expected scanner JSON array") end')
+  expected=''
+  if [ "$variant" = violations ]; then
+    expected='avoid-life-cycle-scripts
+no-deprecated-storage-import-only
+no-forge-ui-import
+no-module-scope-mutable-state
+no-sensitive-data-logging
+prefer-forge-fetch'
+  fi
+  if [ "$ids" != "$expected" ]; then
+    printf 'Unexpected library findings for %s\nExpected:\n%s\nActual:\n%s\n' "$fixture" "$expected" "$ids" >&2
+    exit 1
+  fi
+done
+report_phase library
+
 # Drop Calf's default forge-app output is generated separately. Validate each
 # supported convention subset without treating unrelated gaps as compliance.
 DROP_CALF_BIOME="fixtures/drop-calf-forge-app/biome.jsonc"

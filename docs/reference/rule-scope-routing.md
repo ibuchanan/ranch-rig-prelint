@@ -28,10 +28,12 @@ The user approved the public scanner/status seams and coverage choices on
 
 ## Routing evidence
 
-`npm run test:file-targeting` (`bash scripts/check-scope-fixtures.sh`) exercises the shipped recommended, strict,
-Atlassian and Ecosol configurations. An optional rule path or category path
-selects a slice. `rule-tests/fixtures/scope-routing.tsv` records independently
-reviewed positive boundaries and test policy, not inferred glob equivalence.
+`npm run test:file-targeting` (`bash scripts/check-scope-fixtures.sh`) exercises
+all five shipped configurations. The four app tiers compose; `library` instead
+selects whole directories across the app tiers. Pass one or more rule paths to
+check only those rules. `rule-tests/fixtures/scope-routing.tsv` records
+independently reviewed positive boundaries and test policy, not inferred glob
+equivalence.
 Existing invalid matcher examples provide known-positive payloads. Expected
 paths are explicit in the fixture coordinator and never calculated from native
 `files` or `ignores`.

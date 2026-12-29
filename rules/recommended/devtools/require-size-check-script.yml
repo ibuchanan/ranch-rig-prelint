@@ -40,12 +40,12 @@ metadata:
   tags:
     - capability:size-limit
   precision: medium
-  precision-rationale: "Tests distinguish configured size-limit tooling with the exact required command from missing, legacy or different scripts. Equivalent build/check orchestration and external size-limit configuration are untested gaps; textual command inequality is not proof that size checking is absent. Evidence: rule-tests/recommended/package-scripts/require-size-check-script.test.yml (valid/invalid cases) and rule-tests/__snapshots__/require-size-check-script-snapshot.yml."
+  precision-rationale: "Tests distinguish configured size-limit tooling with the exact required command from missing, legacy or different scripts. Equivalent build/check orchestration and external size-limit configuration are untested gaps; textual command inequality is not proof that size checking is absent. Evidence: rule-tests/recommended/devtools/require-size-check-script.test.yml (valid/invalid cases) and rule-tests/__snapshots__/require-size-check-script-snapshot.yml."
   impact: low
   impact-rationale: Missing build-before-measure orchestration can leave stale measurements or a failing check aggregate, selected by the generated pre-push hook. Aggregate composition belongs to lint and hook wiring to git-hooks. The direct consequence is local tooling friction, not proven excessive spend.
   scope-profile:
     - package-json
     - tests
-  category: package-scripts
+  category: devtools
   references:
     - https://github.com/ai/size-limit
