@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.15.0] - 2026-12-29
+
+### 🚀 Features
+
+- *(prelint)* Add a library tier
+
 ## [0.14.1] - 2026-12-15
 
 ### 🐛 Bug Fixes
