@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.0] - 2026-12-30
+
+### 🚀 Features
+
+- *(release)* Deliver releases through a Dagger pipeline
+
+### 🐛 Bug Fixes
+
+- *(ecosol)* Rename environment config directories
+
+### 🚜 Refactor
+
+- *(release)* Release through Cattle Drive
+- Rename the package to @ranch-rig/prelint
+
 ## [0.15.0] - 2026-12-29
 
 ### 🚀 Features
