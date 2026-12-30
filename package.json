@@ -1,6 +1,6 @@
 {
   "name": "@ranch-rig/prelint",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "private": true,
   "description": "ast-grep lint rules for Atlassian Forge apps",
   "homepage": "https://github.com/ibuchanan/ranch-rig-prelint#readme",

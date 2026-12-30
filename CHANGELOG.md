@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [0.16.1] - 2026-12-30
+
+### 📚 Documentation
+
+- Add Diataxis tutorials, how-tos and explanation
+- Point the README at the release tarball and new docs
+
 ## [0.16.0] - 2026-12-30
 
 ### 🚀 Features
