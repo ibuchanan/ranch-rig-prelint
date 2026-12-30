@@ -40,29 +40,57 @@ See [How this fits with forge lint](#how-this-fits-with-forge-lint)
 and [Scope boundaries](#scope-boundaries)
 for where this rule set fits.
 
+## Documentation
+
+Tutorials, for learning by doing:
+
+- [Bring Forge Prelint into an app that was never linted](docs/tutorials/adopt-prelint-in-an-existing-forge-app.md)
+- [Write your first Forge Prelint rule](docs/tutorials/write-your-first-rule.md)
+
+How-to guides, for a specific job:
+
+- [Add Forge Prelint to a Forge app](docs/how-to/add-prelint-to-a-forge-app.md)
+- [Add Forge Prelint to a forge-ahead library](docs/how-to/add-prelint-to-a-library.md)
+- [Backfill rule metadata with yq](docs/how-to/backfill-rule-metadata.md)
+
+Explanation, for the reasoning behind the tool:
+
+- [Why Forge Prelint exists](docs/explanation/why-forge-prelint.md)
+
+Reference material is in [docs/reference](docs/reference/),
+and contributors start with [DEVELOPMENT.md](DEVELOPMENT.md).
+
 ## Prerequisites
 
-- [ast-grep](https://ast-grep.github.io/) >= 0.38 to scan a Forge app.
-  when using the dev dependency shown below,
-  ast-grep will be installed into your Forge app's node modules.
+- [ast-grep](https://ast-grep.github.io/) 0.51 or later to scan a Forge app.
+  When you use the dev dependency shown below,
+  ast-grep is installed into your Forge app's node modules.
 
 ## Install
 
-Install the package from a [GitHub Release](https://github.com/ibuchanan/ranch-rig-prelint/releases).
-Replace `X.Y.Z` with a version that has a tarball attached. Installing the
-archive avoids cloning the repository or running its `prepare` script.
+Install the package from a [GitHub Release](https://github.com/ibuchanan/ranch-rig-prelint/releases),
+along with ast-grep.
+Replace `X.Y.Z` with the latest release, which has the tarball attached:
+
+```sh
+npm install --save-dev @ast-grep/cli@^0.51 \
+  https://github.com/ibuchanan/ranch-rig-prelint/releases/download/vX.Y.Z/ranch-rig-prelint-X.Y.Z.tgz
+```
+
+npm records both as dev dependencies:
 
 ```json
 {
   "devDependencies": {
-    "@ast-grep/cli": "^0.44",
+    "@ast-grep/cli": "^0.51",
     "@ranch-rig/prelint": "https://github.com/ibuchanan/ranch-rig-prelint/releases/download/vX.Y.Z/ranch-rig-prelint-X.Y.Z.tgz"
   }
 }
 ```
 
-Alternatively, install from Git using a tag such as
-`"@ranch-rig/prelint": "github:ibuchanan/ranch-rig-prelint#v0.15.0"`,
+Installing the archive avoids cloning the repository or running its `prepare`
+script. Alternatively, install from Git using a release tag, as
+`"@ranch-rig/prelint": "github:ibuchanan/ranch-rig-prelint#vX.Y.Z"`,
 or pin a commit SHA.
 
 This package ships the YAML rule files under `rules/`
@@ -84,7 +112,7 @@ Approve `@ast-grep/cli` in your repo's script-approval workflow,
 then rerun `npm install`.
 If your project intentionally blocks dependency lifecycle scripts,
 install `ast-grep` through another trusted path such as Homebrew
-and keep this rules package as the Git dependency.
+and keep this rules package as a dev dependency.
 
 ## Run
 
@@ -126,6 +154,8 @@ Rule IDs with file locations appear for anything that needs attention.
 Error findings make the scan fail; warning/info/hint findings remain nonblocking.
 The [severity reference](docs/reference/rule-severity.md) documents blocking-only
 scans, the reviewed matrix, and the ticket 09 gate changes.
+The [Forge app how-to](docs/how-to/add-prelint-to-a-forge-app.md)
+covers CI annotations, exit statuses, and keeping a finding you have accepted.
 
 ## Tiers
 
@@ -145,8 +175,11 @@ their base rules cover TypeScript and their `-tsx` companions cover TSX.
 
 ### Using the library tier
 
-Pin this package as a Git dev dependency at a ref that ships the library config,
-then add this script to your library's lint gate:
+Install the package as shown in [Install](#install),
+then add this script to your library's lint gate.
+The [library how-to](docs/how-to/add-prelint-to-a-library.md)
+covers moving from the earlier `@forge-ahead/prelint` dependency
+and the findings to expect on a first scan.
 
 ```json
 {
