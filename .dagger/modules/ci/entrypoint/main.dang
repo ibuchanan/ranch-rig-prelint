@@ -33,7 +33,7 @@ type Entrypoint implements ModuleEntrypoint {
   pub types: [TypeDef!]! {
     [
       typeDef
-        .withObject("Ci", description: "CI and continuous delivery for tool-forge-prelint-ast-grep. Checks run the\npackage.json scripts, so the scripts stay the single definition of how the\nlibrary is verified; packaging exists only here. Every Git and GitHub step\nof a release is Cattle Drive's, called through its generated client.", sourceMap: sourceMap("src/index.ts", 49, 14))
+        .withObject("Ci", description: "CI and continuous delivery for ranch-rig-prelint. Checks run the\npackage.json scripts, so the scripts stay the single definition of how the\nlibrary is verified; packaging exists only here. Every Git and GitHub step\nof a release is Cattle Drive's, called through its generated client.", sourceMap: sourceMap("src/index.ts", 49, 14))
         .withFunction(
           function("authoring", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Repository rule-authoring checks.")
@@ -103,7 +103,7 @@ type Entrypoint implements ModuleEntrypoint {
           function("", typeDef.withObject("Ci"))
             .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("src/index.ts", 65, 5))
             .withArg("baseImageAddress", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"node:24-bookworm\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 66, 5))
-            .withArg("repository", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://github.com/ibuchanan/tool-forge-prelint-ast-grep.git\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 67, 5)),
+            .withArg("repository", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://github.com/ibuchanan/ranch-rig-prelint.git\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 67, 5)),
         ),
     ]
   }

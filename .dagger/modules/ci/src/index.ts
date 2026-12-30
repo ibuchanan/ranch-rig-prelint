@@ -40,7 +40,7 @@ const VERIFY = [
 ];
 
 /**
- * CI and continuous delivery for tool-forge-prelint-ast-grep. Checks run the
+ * CI and continuous delivery for ranch-rig-prelint. Checks run the
  * package.json scripts, so the scripts stay the single definition of how the
  * library is verified; packaging exists only here. Every Git and GitHub step
  * of a release is Cattle Drive's, called through its generated client.
@@ -64,7 +64,7 @@ export class Ci {
   constructor(
     ws: Workspace,
     baseImageAddress = "node:24-bookworm",
-    repository = "https://github.com/ibuchanan/tool-forge-prelint-ast-grep.git",
+    repository = "https://github.com/ibuchanan/ranch-rig-prelint.git",
   ) {
     this.baseImageAddress = baseImageAddress;
     this.repository = repository;

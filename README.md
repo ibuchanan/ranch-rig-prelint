@@ -48,7 +48,7 @@ for where this rule set fits.
 
 ## Install
 
-Install the package from a [GitHub Release](https://github.com/ibuchanan/tool-forge-prelint-ast-grep/releases).
+Install the package from a [GitHub Release](https://github.com/ibuchanan/ranch-rig-prelint/releases).
 Replace `X.Y.Z` with a version that has a tarball attached. Installing the
 archive avoids cloning the repository or running its `prepare` script.
 
@@ -56,13 +56,13 @@ archive avoids cloning the repository or running its `prepare` script.
 {
   "devDependencies": {
     "@ast-grep/cli": "^0.44",
-    "@forge-ahead/prelint": "https://github.com/ibuchanan/tool-forge-prelint-ast-grep/releases/download/vX.Y.Z/tool-forge-prelint-ast-grep-X.Y.Z.tgz"
+    "@ranch-rig/prelint": "https://github.com/ibuchanan/ranch-rig-prelint/releases/download/vX.Y.Z/ranch-rig-prelint-X.Y.Z.tgz"
   }
 }
 ```
 
 Alternatively, install from Git using a tag such as
-`"@forge-ahead/prelint": "github:ibuchanan/tool-forge-prelint-ast-grep#v0.15.0"`,
+`"@ranch-rig/prelint": "github:ibuchanan/ranch-rig-prelint#v0.15.0"`,
 or pin a commit SHA.
 
 This package ships the YAML rule files under `rules/`
@@ -93,7 +93,7 @@ point `ast-grep` at the installed config file:
 
 ```sh
 ./node_modules/.bin/ast-grep scan \
-  --config node_modules/@forge-ahead/prelint/sgconfig.recommended.yml \
+  --config node_modules/@ranch-rig/prelint/sgconfig.recommended.yml \
   --globs '!node_modules/**'
 ```
 
@@ -102,7 +102,7 @@ The expected project integration is a package script named `lint:check:prelint`:
 ```json
 {
   "scripts": {
-    "lint:check:prelint": "ast-grep scan --config node_modules/@forge-ahead/prelint/sgconfig.recommended.yml --globs '!node_modules/**'",
+    "lint:check:prelint": "ast-grep scan --config node_modules/@ranch-rig/prelint/sgconfig.recommended.yml --globs '!node_modules/**'",
     "lint:check:forge": "forge lint",
     "lint": "run-p --npm-path npm --print-label \"lint:check:*\""
   }
@@ -151,7 +151,7 @@ then add this script to your library's lint gate:
 ```json
 {
   "scripts": {
-    "lint:check:prelint": "ast-grep scan --config node_modules/@forge-ahead/prelint/sgconfig.library.yml --globs '!node_modules/**'"
+    "lint:check:prelint": "ast-grep scan --config node_modules/@ranch-rig/prelint/sgconfig.library.yml --globs '!node_modules/**'"
   }
 }
 ```
