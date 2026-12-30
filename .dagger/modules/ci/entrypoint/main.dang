@@ -33,78 +33,77 @@ type Entrypoint implements ModuleEntrypoint {
   pub types: [TypeDef!]! {
     [
       typeDef
-        .withObject("Ci", description: "CI and continuous delivery for tool-forge-prelint-ast-grep. Checks run the\npackage.json scripts, so the scripts stay the single definition of how the\nlibrary is verified; packaging and releasing exist only here.", sourceMap: sourceMap("src/index.ts", 63, 14))
+        .withObject("Ci", description: "CI and continuous delivery for tool-forge-prelint-ast-grep. Checks run the\npackage.json scripts, so the scripts stay the single definition of how the\nlibrary is verified; packaging exists only here. Every Git and GitHub step\nof a release is Cattle Drive's, called through its generated client.", sourceMap: sourceMap("src/index.ts", 49, 14))
         .withFunction(
           function("authoring", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Repository rule-authoring checks.")
-            .withSourceMap(sourceMap("src/index.ts", 136, 9))
+            .withSourceMap(sourceMap("src/index.ts", 122, 9))
             .withCheck,
         )
         .withFunction(
           function("container", typeDef.withObject("Container"))
             .withDescription("The workspace with locked dependencies installed, ready to run scripts.")
-            .withSourceMap(sourceMap("src/index.ts", 96, 3)),
+            .withSourceMap(sourceMap("src/index.ts", 82, 3)),
         )
         .withFunction(
           function("fileTargeting", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Full rule file-targeting and tier routing matrix.")
-            .withSourceMap(sourceMap("src/index.ts", 150, 9))
+            .withSourceMap(sourceMap("src/index.ts", 136, 9))
             .withCheck,
         )
         .withFunction(
           function("fixtures", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Fixture regressions for the shipped tiers.")
-            .withSourceMap(sourceMap("src/index.ts", 129, 9))
+            .withSourceMap(sourceMap("src/index.ts", 115, 9))
             .withCheck,
         )
         .withFunction(
           function("format", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Prettier formatting, without writing changes.")
-            .withSourceMap(sourceMap("src/index.ts", 115, 9))
+            .withSourceMap(sourceMap("src/index.ts", 101, 9))
             .withCheck,
         )
         .withFunction(
           function("pack", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Package contents and consumer configuration loading.")
-            .withSourceMap(sourceMap("src/index.ts", 143, 9))
+            .withSourceMap(sourceMap("src/index.ts", 129, 9))
             .withCheck,
         )
         .withFunction(
           function("publish", typeDef.withKind(TypeDefKind.STRING_KIND))
-            .withDescription("Create the GitHub Release for a tag that is already pushed: notes from\ngit-cliff and the npm tarball built from the tagged commit. release() does\nthis itself; use this only to recover when that step failed.")
-            .withSourceMap(sourceMap("src/index.ts", 272, 9))
-            .withArg("githubToken", typeDef.withObject("Secret"), description: "Token that can read the repository and create releases.", sourceMap: sourceMap("src/index.ts", 274, 5))
-            .withArg("tag", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The pushed release tag, such as v1.2.3.", sourceMap: sourceMap("src/index.ts", 276, 5))
+            .withDescription("Create, or complete, the GitHub Release for a tag that was already pushed,\nwith the npm tarball rebuilt from that tag. Assets already attached are kept.")
+            .withSourceMap(sourceMap("src/index.ts", 175, 9))
+            .withArg("githubToken", typeDef.withObject("Secret"), description: "Token that can read the repository and create releases.", sourceMap: sourceMap("src/index.ts", 177, 5))
+            .withArg("tag", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The pushed release tag, such as v1.2.3.", sourceMap: sourceMap("src/index.ts", 179, 5))
+            .withArg("notes", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"\"" :: Dagger.JSON), description: "Release notes, only for lightweight tags, which carry no message.", sourceMap: sourceMap("src/index.ts", 181, 5))
             .withCachePolicy(FunctionCachePolicy.NEVER),
         )
         .withFunction(
           function("release", typeDef.withKind(TypeDefKind.STRING_KIND))
-            .withDescription("Release everything on the remote main branch that is not released yet.\ngit-cliff derives the version from the Conventional Commits since the last\ntag; package.json and CHANGELOG.md are bumped, every check runs against\nthe result, and only then is the release committed, tagged, pushed to main\ntogether with the tag, and published as a GitHub Release with the npm\ntarball attached. Local, unpushed commits are never released.\n\nSafe to run on every push: when main has nothing releasable, or moves on\nwhile a release is being prepared, it changes nothing and says so.")
-            .withSourceMap(sourceMap("src/index.ts", 166, 9))
-            .withArg("githubToken", typeDef.withObject("Secret"), description: "Token that can read the repository, push to main and tags, and create releases.", sourceMap: sourceMap("src/index.ts", 168, 5))
-            .withArg("authorName", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"github-actions[bot]\"" :: Dagger.JSON), description: "Name recorded as the release commit's author and committer.", sourceMap: sourceMap("src/index.ts", 170, 5))
-            .withArg("authorEmail", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"41898282+github-actions[bot]@users.noreply.github.com\"" :: Dagger.JSON), description: "Email recorded as the release commit's author and committer.", sourceMap: sourceMap("src/index.ts", 172, 5))
-            .withArg("dryRun", typeDef.withKind(TypeDefKind.BOOLEAN_KIND), defaultValue: ("false" :: Dagger.JSON), description: "Prepare and verify the release, then show it instead of pushing.", sourceMap: sourceMap("src/index.ts", 174, 5))
+            .withDescription("Release everything on the remote main branch that is not released yet.\nCattle Drive prepares the version and changelog from the remote head; every\ncheck runs on the prepared tree; and only then does Cattle Drive commit,\ntag, push and publish, with the npm tarball attached.\n\nSafe to run on every push: when main has nothing releasable, or moves on\nwhile a release is being prepared, it changes nothing and says so.")
+            .withSourceMap(sourceMap("src/index.ts", 150, 9))
+            .withArg("githubToken", typeDef.withObject("Secret"), description: "Token that can read the repository, push to main and tags, and create releases.", sourceMap: sourceMap("src/index.ts", 152, 5))
+            .withArg("dryRun", typeDef.withKind(TypeDefKind.BOOLEAN_KIND), defaultValue: ("false" :: Dagger.JSON), description: "Commit and tag in a container, and report them, without pushing.", sourceMap: sourceMap("src/index.ts", 154, 5))
             .withCachePolicy(FunctionCachePolicy.NEVER),
         )
         .withFunction(
           function("rules", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("ast-grep rule tests and snapshots.")
-            .withSourceMap(sourceMap("src/index.ts", 122, 9))
+            .withSourceMap(sourceMap("src/index.ts", 108, 9))
             .withCheck,
         )
         .withFunction(
           function("tarball", typeDef.withObject("File"))
             .withDescription("The npm tarball built from the workspace, as `npm publish` would upload it.")
-            .withSourceMap(sourceMap("src/index.ts", 108, 9)),
+            .withSourceMap(sourceMap("src/index.ts", 94, 9)),
         )
-        .withField("baseImageAddress", typeDef.withKind(TypeDefKind.STRING_KIND), description: "Node.js image everything runs on. Keep its major in step with .nvmrc.", sourceMap: sourceMap("src/index.ts", 66, 3))
-        .withField("repository", typeDef.withKind(TypeDefKind.STRING_KIND), description: "Git remote that releases are cut from and pushed to.", sourceMap: sourceMap("src/index.ts", 70, 3))
+        .withField("baseImageAddress", typeDef.withKind(TypeDefKind.STRING_KIND), description: "Node.js image everything runs on. Keep its major in step with .nvmrc.", sourceMap: sourceMap("src/index.ts", 52, 3))
+        .withField("repository", typeDef.withKind(TypeDefKind.STRING_KIND), description: "Git remote that releases are cut from and pushed to.", sourceMap: sourceMap("src/index.ts", 56, 3))
         .withConstructor(
           function("", typeDef.withObject("Ci"))
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("src/index.ts", 79, 5))
-            .withArg("baseImageAddress", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"node:24-bookworm\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 80, 5))
-            .withArg("repository", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://github.com/ibuchanan/tool-forge-prelint-ast-grep.git\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 81, 5)),
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("src/index.ts", 65, 5))
+            .withArg("baseImageAddress", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"node:24-bookworm\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 66, 5))
+            .withArg("repository", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://github.com/ibuchanan/tool-forge-prelint-ast-grep.git\"" :: Dagger.JSON), sourceMap: sourceMap("src/index.ts", 67, 5)),
         ),
     ]
   }

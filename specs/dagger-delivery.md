@@ -1,6 +1,9 @@
 # Spec: Continuous delivery with Dagger
 
-Status: proposed (2026-12-29)
+Status: implemented (2026-12-30), then superseded for releases by
+[Cattle Drive](https://github.com/ibuchanan/ranch-rig-cattle-drive),
+the shared module this spec's first follow-up called for.
+The release design below is kept as the record of that extraction.
 
 ## Goal
 
@@ -373,9 +376,10 @@ dagger generate -y && dagger check -l && dagger check
 
 ## Follow-ups
 
-- Extract the shared release code into its own Dagger module,
+- ~~Extract the shared release code into its own Dagger module,
   using the diff from acceptance criterion 9.
-  The two `ci` modules stay as thin, repository-specific callers.
+  The two `ci` modules stay as thin, repository-specific callers.~~
+  Done: Cattle Drive v0.1.0 is that module, and this repository's `ci` module calls it.
 - Move Drop Calf's generated `forge-app` tooling to the same checks and release shape,
   and update prelint's package-script and Lefthook rules to accept `dagger check`.
   Forge apps keep their own versioning.

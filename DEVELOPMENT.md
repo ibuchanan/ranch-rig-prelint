@@ -30,9 +30,9 @@ sgconfig.yml                           dev-only config covering every rule dir
 sgconfig.<tier>.yml                    the five shipped tier configs
 rule-tests/fixtures/library/           clean and known-violations library fixtures
 scripts/check-fixtures.sh              runs the fixture regression check
-.dagger/modules/ci/                    TypeScript pipeline, including generated SDK files
+.dagger/modules/ci/                    TypeScript checks and Cattle Drive wiring, with generated files
 dagger.toml, dagger.lock               Dagger workspace and dependency pins
-.github/workflows/delivery.yml        GitHub Actions checks and delivery
+.github/workflows/delivery.yml        calls Cattle Drive's reusable delivery workflow
 secretspec.toml                        local release token declaration
 cliff.toml                             git-cliff config for CHANGELOG.md generation
 ```
@@ -192,11 +192,15 @@ and metadata tests also use `.scratch/tmp_rovo_*` directories with exit cleanup.
 
 ## Releasing
 
-GitHub Actions runs `dagger check` on pull requests and pushes to `main`. After
-checks pass on `main`, Dagger prepares and verifies the next version from the
-Conventional Commits, pushes the bot commit and tag atomically, and attaches the
-npm tarball to a GitHub Release. If there are no releasable commits, it skips the
-release. The package is not published to the npm registry.
+Releases use [Cattle Drive](https://github.com/ibuchanan/ranch-rig-cattle-drive),
+both its reusable GitHub Actions workflow and its Dagger module, which the `ci`
+module calls as a client. The workflow runs `dagger check` on pull requests and
+pushes to `main`. After checks pass on `main`, Cattle Drive prepares the next
+version from the Conventional Commits, the `ci` module runs every check on it,
+and Cattle Drive pushes the bot commit and tag atomically and attaches the npm
+tarball to a GitHub Release. If there are no releasable commits, it skips the
+release. The package is not published to the npm registry. To upgrade Cattle
+Drive, move both the workflow pin and the module client to the new tag.
 
 The bot advances `main`; use `git config pull.rebase true` in this repository to
 rebase local commits on pull. Rehearse a release without pushing:
@@ -207,15 +211,17 @@ secretspec run --reason "Rehearse a release" -- \
 ```
 
 The rehearsal uses remote `main`, not your unpushed changes. If a tag was pushed
-but its GitHub Release was not created, recover it from that tag:
+but its GitHub Release is missing or has no tarball, complete it from that tag:
 
 ```sh
 secretspec run --reason "Publish an existing release tag" -- \
   dagger api call ci publish --github-token=env://GITHUB_TOKEN --tag=vX.Y.Z
 ```
 
-If a release already exists but its archive is missing, export the tarball from
-that tag and attach it to the existing release instead.
+It's safe to repeat: it keeps assets already attached. Tags before v0.16.0 are
+lightweight, so pass their notes with `--notes`. See Cattle Drive's
+[recovery guide](https://github.com/ibuchanan/ranch-rig-cattle-drive/blob/main/docs/how-to/recover-from-a-failed-release.md)
+for the other failure messages.
 
 ## Contributing
 
