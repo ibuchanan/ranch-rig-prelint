@@ -6,9 +6,8 @@ pre-commit:
 
 pre-push:
   commands:
-    test:
-      run: npm run test
-    # Check changed rules; config, ledger, or checker changes run the full matrix.
+    # Keep the focused check until a warm Dagger run after a rule edit is timed.
+    # Config, ledger, or checker changes still run the full matrix.
     file-targeting:
       glob:
         - "rules/**"

@@ -7,7 +7,13 @@ mkdir -p .scratch
 work=$(mktemp -d "$PWD/.scratch/tmp_rovo_package.XXXXXX")
 tiers=(recommended strict atlassian ecosol library)
 # Retain the archive and file lists for contributor inspection.
-bun pm pack --ignore-scripts --quiet --filename "$work/package.tgz" >"$work/pack.log"
+npm pack --ignore-scripts --pack-destination "$work" >"$work/pack.log"
+archives=("$work"/*.tgz)
+if (( ${#archives[@]} != 1 )) || [[ ! -f "${archives[0]}" ]]; then
+  printf 'Expected exactly one npm tarball; evidence: %s\n' "$work" >&2
+  exit 1
+fi
+mv "${archives[0]}" "$work/package.tgz"
 tar -tzf "$work/package.tgz" | sort >"$work/actual"
 {
   printf 'package/%s\n' package.json LICENSE README.md

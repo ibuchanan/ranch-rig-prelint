@@ -36,8 +36,20 @@ expect_rejected() {
     echo "FAIL: expected rejection: $message" >&2
     exit 1
   fi
-  grep -Fq "$message" "$WORK/error"
+  if ! grep -Fq "$message" "$WORK/error"; then
+    printf 'FAIL: %s rejection should mention %s; input:\n' "$recipe" "$message" >&2
+    cat "$WORK/rejected-original" "$WORK/error" >&2
+    return 1
+  fi
   cmp "$path" "$WORK/rejected-original"
+}
+
+expect_equal() {
+  local label=$1 expected=$2 actual=$3
+  if [[ $actual != "$expected" ]]; then
+    printf 'FAIL: %s\nExpected: %s\nActual:   %s\n' "$label" "$expected" "$actual" >&2
+    return 1
+  fi
 }
 
 # A category correction is explicit, but malformed values are never overwritten.
@@ -139,10 +151,10 @@ ignores: ['**/tests/**', '**/node_modules/**', '**/tests/**']
 YAML
 BEFORE=$(yq -o=json -I=0 'del(.metadata.references, .metadata.tags, .metadata.scope-profile) | sort_keys(..)' "$RULE")
 yq -i --from-file "$RULE_AUTHORING_DIR/recipes/normalize.yq" "$RULE"
-[[ $(yq -o=json -I=0 '.metadata.scope-profile' "$RULE") == '["frontend","backend","package-json","manifest","tests"]' ]]
-[[ $(yq -o=json -I=0 '.metadata.tags' "$RULE") == '["module:jira:issuePanel"]' ]]
-[[ $(yq '.metadata.references | length' "$RULE") == 2 ]]
-[[ $(yq -o=json -I=0 'del(.metadata.references, .metadata.tags, .metadata.scope-profile) | sort_keys(..)' "$RULE") == "$BEFORE" ]]
+expect_equal 'normalize: scope-profile uses policy order' '["frontend","backend","package-json","manifest","tests"]' "$(yq -o=json -I=0 '.metadata.scope-profile' "$RULE")"
+expect_equal 'normalize: duplicate tags are removed' '["module:jira:issuePanel"]' "$(yq -o=json -I=0 '.metadata.tags' "$RULE")"
+expect_equal 'normalize: duplicate references are removed' 2 "$(yq '.metadata.references | length' "$RULE")"
+expect_equal 'normalize: unrelated fields are preserved' "$BEFORE" "$(yq -o=json -I=0 'del(.metadata.references, .metadata.tags, .metadata.scope-profile) | sort_keys(..)' "$RULE")"
 for profile in '[]' '[tests]' '[frontend,frontend]' '[unique,tests]' '[unknown]' 'null' 'frontend' '[42]'; do
   printf 'id: example\nmetadata: {scope-profile: %s}\n' "$profile" >"$RULE"
   expect_rejected normalize "$RULE" 'scope-profile'
@@ -154,11 +166,11 @@ done
 printf 'id: example\nmetadata: {scope-profile: [unique], scope-rationale: Reviewed, custom: keep}\n' >"$RULE"
 cp "$RULE" "$WORK/once"
 yq -i --from-file "$RULE_AUTHORING_DIR/recipes/normalize.yq" "$RULE"
-[[ $(yq -o=json -I=0 '.' "$RULE") == $(yq -o=json -I=0 '.' "$WORK/once") ]]
+expect_equal 'normalize: unique profile is unchanged' "$(yq -o=json -I=0 '.' "$WORK/once")" "$(yq -o=json -I=0 '.' "$RULE")"
 for scope in 'files: ["**/package.json"]\nignores: ["**/node_modules/**"]' 'files: ["**/{src,lib}/**"]\nignores: []'; do
   printf 'id: example\n%b\n' "$scope" >"$RULE"
   yq -i --from-file "$RULE_AUTHORING_DIR/recipes/normalize.yq" "$RULE"
-  [[ $(yq 'has("metadata")' "$RULE") == false ]]
+  expect_equal "normalize: no metadata is inferred from $scope" false "$(yq 'has("metadata")' "$RULE")"
 done
 printf 'PASS: normalization orders valid selectors without inferring scope or ratings\n'
 

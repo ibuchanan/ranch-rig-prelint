@@ -6,8 +6,9 @@ repository. If you just want to _use_ the rules in a Forge app, see the
 
 ## Prerequisites
 
-- Node.js and npm (or Bun for running the package scripts)
-- Mike Farah yq v4 (tested with v4.54.1), Bash, jq, and shasum for authoring checks
+- Node.js 24 and npm
+- Bash, Mike Farah yq v4, jq, tar, and shasum for the local test scripts
+- Dagger v1.0.0 and a running Podman machine with its Docker-compatible socket available for the pipeline; CI pins yq v4.54.3 and jq 1.7.1
 
 ## Setup
 
@@ -29,7 +30,10 @@ sgconfig.yml                           dev-only config covering every rule dir
 sgconfig.<tier>.yml                    the five shipped tier configs
 rule-tests/fixtures/library/           clean and known-violations library fixtures
 scripts/check-fixtures.sh              runs the fixture regression check
-scripts/release-prepare.sh             cuts a release (see Releasing below)
+.dagger/modules/ci/                    TypeScript pipeline, including generated SDK files
+dagger.toml, dagger.lock               Dagger workspace and dependency pins
+.github/workflows/delivery.yml        GitHub Actions checks and delivery
+secretspec.toml                        local release token declaration
 cliff.toml                             git-cliff config for CHANGELOG.md generation
 ```
 
@@ -67,11 +71,28 @@ output exactly.
 ## Development loop
 
 ```sh
-npm test             # rule tests + fixture regression check
+npm test             # rule, fixture, authoring, and package checks
 npm run test:file-targeting # full routing matrix (slow); rule file globs and tier membership
 npm run test:file-targeting -- rules/ecosol/forge-ahead/use-forge-ahead-api-types.yml # focused rule routing
 npm run format:check # prettier --check
-npm run check        # pre-push hooks (full routing with --force)
+npm run check        # dagger check: run all six checks in parallel
+```
+
+Run `dagger generate -y` to create the TypeScript entrypoint before the first
+pipeline run, and again after editing the module. Include the generated files
+and any `dagger.lock` changes. List the checks with `dagger check -l`. The SDK's
+`WorkspaceSDK.generate.stale` check rejects stale generated files. Dagger checks
+do not need a token.
+
+The pre-push hook retains focused file-targeting pending a cold, warm, and
+warm-after-one-rule-edit timing run. If that last run takes no more than about
+three minutes, replace the pre-push command with `dagger check`; CI always runs
+the full matrix.
+
+To inspect the npm archive locally:
+
+```sh
+dagger api call ci tarball export --path .
 ```
 
 To regenerate snapshots after changing a rule:
@@ -112,16 +133,16 @@ tests run in the mandatory authoring suite and can also be run directly:
 bash scripts/test-rule-metadata.sh
 ```
 
-These need Bash and Mike Farah yq v4 (tested with v4.54.1), not a custom CLI or
+These need Bash and Mike Farah yq v4, not a custom CLI or
 JavaScript/TypeScript runtime. The small sourced tool guard does not edit files.
 Automatic scope inference, prose URL extraction, and assessment/companion reports
 are deliberately out of scope. Repository-only native self-checks reject every
 detected violation; no ledger, source hash or broad suppression can exempt one.
-`npm test` (also the existing pre-push/CI entry point) runs them and the actual
-package boundary check after consumer tests and fixtures. Run them independently with:
+`npm test` runs them after rule tests and fixtures, followed by the separate
+`npm run test:package` archive check. Run them independently with:
 
 ```sh
-bun run test:authoring
+npm run test:authoring
 # Check explicitly selected rule documents without editing them:
 bash scripts/check-authoring.sh rules/recommended/package-json/require-package-private-true.yml
 ```
@@ -171,13 +192,30 @@ and metadata tests also use `.scratch/tmp_rovo_*` directories with exit cleanup.
 
 ## Releasing
 
+GitHub Actions runs `dagger check` on pull requests and pushes to `main`. After
+checks pass on `main`, Dagger prepares and verifies the next version from the
+Conventional Commits, pushes the bot commit and tag atomically, and attaches the
+npm tarball to a GitHub Release. If there are no releasable commits, it skips the
+release. The package is not published to the npm registry.
+
+The bot advances `main`; use `git config pull.rebase true` in this repository to
+rebase local commits on pull. Rehearse a release without pushing:
+
 ```sh
-npm run release:prepare
+secretspec run --reason "Rehearse a release" -- \
+  dagger api call ci release --github-token=env://GITHUB_TOKEN --dry-run
 ```
 
-This bumps the version in `package.json`, regenerates `CHANGELOG.md` via
-`git cliff`, commits, tags, and pushes `main` plus the new tag — review the
-diff before running it, since it pushes on your behalf.
+The rehearsal uses remote `main`, not your unpushed changes. If a tag was pushed
+but its GitHub Release was not created, recover it from that tag:
+
+```sh
+secretspec run --reason "Publish an existing release tag" -- \
+  dagger api call ci publish --github-token=env://GITHUB_TOKEN --tag=vX.Y.Z
+```
+
+If a release already exists but its archive is missing, export the tarball from
+that tag and attach it to the existing release instead.
 
 ## Contributing
 
